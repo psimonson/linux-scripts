@@ -1,0 +1,3 @@
+/bin/sh: line 1: /bin/false: Permission denied
+integration: OK
+PASS twids_integration.sh (exit status: 0)

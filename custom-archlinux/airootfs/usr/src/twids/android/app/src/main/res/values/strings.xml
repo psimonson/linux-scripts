@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TWIDS</string>
+    <string name="start_daemon">Start daemon</string>
+    <string name="stop_daemon">Stop daemon</string>
+    <string name="status">Status</string>
+    <string name="events">Events</string>
+    <string name="conns">Connections</string>
+    <string name="hooks">Hooks</string>
+    <string name="self_test">GOT self-test</string>
+    <string name="install_hooks">Hook this app</string>
+</resources>

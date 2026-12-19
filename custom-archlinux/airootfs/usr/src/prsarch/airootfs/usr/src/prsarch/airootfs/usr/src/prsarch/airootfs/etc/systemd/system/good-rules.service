@@ -1,0 +1,10 @@
+[Unit]
+Description=Phil's Firewall Rules
+After=systemd-boot.service
+
+[Service]
+ExecStart=/bin/sh /etc/systemd/scripts/good-rules.sh
+Type=start
+
+[Install]
+Alias=multi-user.target.wants/good-rules.service

@@ -1,0 +1,64 @@
+# TWIDS - example configuration file.
+# Install as /etc/twids.conf (Linux/Unix) or /data/local/tmp/twids.conf
+# (Android shell builds).  Lines starting with # or ; are comments.
+# Values can be changed at run time with "twidsctl policy-set <key> <value>"
+# and persisted to this file with "twidsctl policy-save".
+
+# IPC endpoint (AF_UNIX socket on Unix/Android, named pipe on Windows).
+# Leave unset to use the platform default:
+#   Linux/Unix : /run/twids/twidsd.sock
+#   Android    : /data/local/tmp/twidsd.sock
+#   Windows    : \\.\pipe\twidsd
+#socket = /run/twids/twidsd.sock
+
+# Daemon runtime files.
+#pidfile = /run/twids/twidsd.pid
+#logfile = /var/log/twidsd.log
+#log_level = info                     # debug, info, warn, error
+
+# "monitor" only records and alerts; "enforce" makes deny decisions active
+# (hook wrappers refuse execs/spawns, connections may be dropped).
+mode = monitor
+
+# Drop disallowed connections automatically when enforce=1.  drop_grace_ms
+# delays the teardown of a newly seen violation (handy for TCP handshakes).
+auto_drop = 1
+drop_grace_ms = 0
+
+# Connection scanner period and table sizes.
+interval_ms = 2000
+max_conns = 512
+history = 512
+
+# Hook watchers: exec/spawn/fork/exit, GUI display connect/disconnect,
+# and the network connection watcher.
+watch_exec = 1
+watch_gui = 1
+watch_conns = 1
+
+# Comma separated CIDRs that may connect to protected ports.
+# 0.0.0.0/0 and ::/0 would allow everything; a narrower list is safer.
+allow_cidrs = 127.0.0.0/8,::1/128
+
+# Ports that only allow_cidrs may reach (comma separated, ranges with '-').
+protect_ports = 22,23,3389,5900-5910,5037,5555
+
+# Ports that are always disallowed regardless of address (e.g. remote
+# administration / VNC / ADB alternates).  Empty disables the rule.
+drop_ports =
+
+# Exec policy.  allow_exec, when non-empty, is an allow-list of executable
+# paths/patterns (shell wildcards * and ?).  deny_exec is evaluated after
+# allow_exec; hooks deny matching exec/spawn calls when mode = enforce.
+# Separate entries with commas.
+allow_exec =
+deny_exec =
+
+# Hook library preloaded with "twidsctl launch" or /etc/ld.so.preload.
+# Leave unset for the path chosen at configure time.  On Windows use the
+# installed libtwidshook.dll path.
+#hook_library = /usr/local/lib/twids/libtwidshook.so
+
+# Set to 1 to ask the hook library to install GOT/IAT hooks into itself
+# when loaded directly (the daemon uses "twidsctl launch" / preload instead).
+hook_self = 0
